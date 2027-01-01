@@ -73,6 +73,7 @@
 
     <!-- ==================== VIEW 1: WELCOME / LANDING ==================== -->
     <section id="view-welcome" class="view view-active" aria-labelledby="welcome-heading">
+      <!-- Hero Header Box -->
       <div class="hero-card">
         <div class="hero-accent-line" aria-hidden="true"></div>
 
@@ -95,12 +96,13 @@
           <span class="gold-text">Season 5</span>
         </h1>
         <p class="hero-tagline">From Bidding Wars to Cricket Glory</p>
-        <p class="hero-subtitle">
-          Underarm Turf Cricket Tournament
-          <span class="hero-subtitle-line">&bull; Simple 2-step mobile registration for auction</span>
-        </p>
+      </div>
 
-        <div class="event-details-card" aria-label="Tournament schedule and venue">
+      <!-- BOX 1: Tournament Details & Entry Fee -->
+      <div class="welcome-box" aria-label="Tournament details and entry fee">
+        <h2 class="welcome-box-title">Underarm Turf Cricket Tournament</h2>
+
+        <div class="event-details-list">
           <div class="event-detail-row">
             <span class="event-detail-label">Date</span>
             <strong class="event-detail-value">Saturday, 20th February</strong>
@@ -115,11 +117,17 @@
           </div>
         </div>
 
-        <div class="hero-highlights" role="list">
-          <div class="highlight-box" role="listitem">
-            <span class="highlight-label">Entry Fee</span>
-            <span class="highlight-value">₹650</span>
-          </div>
+        <div class="entry-fee-bar">
+          <span class="entry-fee-label">Entry Fee</span>
+          <strong class="entry-fee-amount">₹650</strong>
+        </div>
+      </div>
+
+      <!-- BOX 2: Quick Registration & Action -->
+      <div class="welcome-box" aria-label="Registration summary and start button">
+        <p class="box2-subtitle">&bull; Simple 2-step mobile registration for auction</p>
+
+        <div class="two-col-highlights" role="list">
           <div class="highlight-box" role="listitem">
             <span class="highlight-label">Payment</span>
             <span class="highlight-value">UPI / QR</span>
@@ -134,27 +142,28 @@
           Start Registration
           <span class="btn-arrow" aria-hidden="true">&rarr;</span>
         </button>
-
-        <div class="how-it-works">
-          <h2 class="section-heading-sm">How to Register</h2>
-          <ol class="steps-guide">
-            <li>
-              <strong>Fill Player Details</strong> — name, Indian mobile number, wing, flat number, and Season 4 team history.
-            </li>
-            <li>
-              <strong>Pay ₹650 via UPI or QR</strong> — pay to <code>sagar.patankar@kotakbank</code> and save your screenshot.
-            </li>
-            <li>
-              <strong>Enter UTR &amp; Send on WhatsApp</strong> — tap the WhatsApp button on the last screen to share your payment screenshot for verification.
-            </li>
-          </ol>
-        </div>
-
-        <p class="helper-note">
-          Each mobile number can register only once. Need help? WhatsApp the organiser at
-          <a class="inline-gold-link" href="https://wa.me/919152411360" target="_blank" rel="noopener noreferrer">+91 91524 11360</a>.
-        </p>
       </div>
+
+      <!-- BOX 3: How to Register -->
+      <div class="welcome-box welcome-box-left">
+        <h2 class="section-heading-sm">How to Register</h2>
+        <ol class="steps-guide">
+          <li>
+            <strong>Fill Player Details</strong> — name, Indian mobile number, wing, flat number, and Season 4 team history.
+          </li>
+          <li>
+            <strong>Pay ₹650 via UPI or QR</strong> — pay to <code>sagar.patankar@kotakbank</code> and save your screenshot.
+          </li>
+          <li>
+            <strong>Enter UTR &amp; Send on WhatsApp</strong> — tap the WhatsApp button on the last screen to share your payment screenshot for verification.
+          </li>
+        </ol>
+      </div>
+
+      <p class="helper-note welcome-helper">
+        Each mobile number can register only once. Need help? WhatsApp the organiser at
+        <a class="inline-gold-link" href="https://wa.me/919152411360" target="_blank" rel="noopener noreferrer">+91 91524 11360</a>.
+      </p>
     </section>
 
     <!-- ==================== VIEW 2: REGISTRATION FORM ==================== -->

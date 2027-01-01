@@ -1151,3 +1151,84 @@ body {
 .footer-sub { font-size: 0.8rem; }
 
 [hidden] { display: none !important; }
+
+/* Modular Welcome Boxes */
+.welcome-box {
+  margin-top: 1rem;
+  padding: 1.25rem 1.15rem;
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+@media (min-width: 520px) {
+  .welcome-box {
+    padding: 1.5rem 1.65rem;
+  }
+}
+
+.welcome-box-left {
+  text-align: left;
+}
+
+.welcome-box-title {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.18rem, 4.2vw, 1.4rem);
+  color: var(--gold-bright);
+  line-height: 1.25;
+}
+
+.event-details-list {
+  margin: 0 0 1rem;
+  padding: 0.7rem 0.95rem;
+  text-align: left;
+  background: rgba(9, 16, 29, 0.8);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: var(--radius-md);
+}
+
+.entry-fee-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1.1rem;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(164, 126, 27, 0.08));
+  border: 1.5px solid var(--gold-border);
+  border-radius: var(--radius-md);
+}
+
+.entry-fee-label {
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+}
+
+.entry-fee-amount {
+  font-size: 1.65rem;
+  font-weight: 900;
+  color: var(--gold-bright);
+  line-height: 1;
+}
+
+.box2-subtitle {
+  margin: 0 0 0.95rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.two-col-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.65rem;
+  margin-bottom: 1.1rem;
+}
+
+.welcome-helper {
+  text-align: center;
+  padding: 0 0.5rem;
+}
