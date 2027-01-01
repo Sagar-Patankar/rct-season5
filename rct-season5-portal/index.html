@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Official player registration portal for Royal Championship Trophy Season 5 (RCT Season 5) underarm turf cricket tournament." />
+  <meta name="theme-color" content="#060912" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>RCT Season 5 | Official Player Registration</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Subtle stadium floodlight ambient backdrop -->
+  <div class="stadium-bg" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <button type="button" class="brand-compact" id="header-brand-btn" aria-label="Go to RCT Season 5 home">
+        <span class="header-logo-frame">
+          <img
+            src="assets/rct-logo.jpg"
+            alt="Royal Championship Trophy Official Logo"
+            class="header-logo"
+            id="header-logo-img"
+            loading="eager"
+            decoding="async"
+          />
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">RCT Season 5</span>
+          <span class="brand-sub">Underarm Turf Cricket</span>
+        </span>
+      </button>
+      <div class="fee-pill" aria-label="Registration fee 650 rupees">
+        <span class="fee-pill-label">Entry Fee</span>
+        <strong class="fee-pill-amount">₹650</strong>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container" tabindex="-1">
+    <!-- Accessible step progress indicator (hidden on welcome) -->
+    <nav class="stepper" id="stepper" aria-label="Registration progress" hidden>
+      <ol class="stepper-list">
+        <li class="step-item" data-step="register">
+          <span class="step-num" aria-hidden="true">1</span>
+          <span class="step-label">Details</span>
+        </li>
+        <li class="step-item" data-step="payment">
+          <span class="step-num" aria-hidden="true">2</span>
+          <span class="step-label">Payment</span>
+        </li>
+        <li class="step-item" data-step="success">
+          <span class="step-num" aria-hidden="true">3</span>
+          <span class="step-label">Confirm</span>
+        </li>
+      </ol>
+    </nav>
+
+    <!-- Global status / error live region -->
+    <div id="alert-banner" class="alert" role="alert" aria-live="assertive" hidden>
+      <div class="alert-body">
+        <strong class="alert-title" id="alert-title"></strong>
+        <p class="alert-message" id="alert-message"></p>
+      </div>
+      <button type="button" class="alert-close" id="alert-close" aria-label="Dismiss message">&times;</button>
+    </div>
+
+    <!-- ==================== VIEW 1: WELCOME / LANDING ==================== -->
+    <section id="view-welcome" class="view view-active" aria-labelledby="welcome-heading">
+      <div class="hero-card">
+        <div class="hero-accent-line" aria-hidden="true"></div>
+
+        <div class="logo-stage">
+          <div class="hero-logo-plaque">
+            <img
+              src="assets/rct-logo.jpg"
+              alt="Royal Championship Trophy — From Bidding Wars to Cricket Glory"
+              class="hero-logo"
+              id="hero-logo-img"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+        </div>
+
+        <p class="eyebrow">Official Registration Portal</p>
+        <h1 id="welcome-heading" class="hero-title">
+          Royal Championship Trophy
+          <span class="gold-text">Season 5</span>
+        </h1>
+        <p class="hero-tagline">From Bidding Wars to Cricket Glory</p>
+        <p class="hero-subtitle">
+          Underarm Turf Cricket Tournament &bull; Simple 2-step mobile registration.
+        </p>
+
+        <div class="hero-highlights" role="list">
+          <div class="highlight-box" role="listitem">
+            <span class="highlight-label">Entry Fee</span>
+            <span class="highlight-value">₹650</span>
+          </div>
+          <div class="highlight-box" role="listitem">
+            <span class="highlight-label">Payment</span>
+            <span class="highlight-value">UPI / QR</span>
+          </div>
+          <div class="highlight-box" role="listitem">
+            <span class="highlight-label">Verify On</span>
+            <span class="highlight-value">WhatsApp</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-lg btn-block" id="btn-start-registration">
+          Start Registration
+          <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+        </button>
+
+        <div class="how-it-works">
+          <h2 class="section-heading-sm">How to Register</h2>
+          <ol class="steps-guide">
+            <li>
+              <strong>Fill Player Details</strong> — name, Indian mobile number, wing, flat number, and Season 4 team history.
+            </li>
+            <li>
+              <strong>Pay ₹650 via UPI or QR</strong> — pay to <code>sagar.patankar@kotakbank</code> and save your screenshot.
+            </li>
+            <li>
+              <strong>Enter UTR &amp; Send on WhatsApp</strong> — tap the WhatsApp button on the last screen to share your payment screenshot for verification.
+            </li>
+          </ol>
+        </div>
+
+        <p class="helper-note">
+          Each mobile number can register only once. Need help? WhatsApp the organiser at
+          <a class="inline-gold-link" href="https://wa.me/919152411360" target="_blank" rel="noopener noreferrer">+91 91524 11360</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: REGISTRATION FORM ==================== -->
+    <section id="view-register" class="view" aria-labelledby="register-heading" hidden>
+      <div class="card">
+        <div class="card-header">
+          <p class="eyebrow">Step 1 of 2</p>
+          <h1 id="register-heading" class="card-title">Player Details</h1>
+          <p class="card-subtitle">Enter your details carefully. Fields marked <span class="req">*</span> are required.</p>
+        </div>
+
+        <form id="registration-form" novalidate autocomplete="on">
+          <!-- Full Name -->
+          <div class="field-group">
+            <label for="fullName" class="field-label">Full Name <span class="req">*</span></label>
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              class="field-input"
+              placeholder="e.g., Rajesh Sharma"
+              autocomplete="name"
+              maxlength="80"
+              required
+              aria-describedby="fullName-error"
+            />
+            <p class="field-error" id="fullName-error" role="alert" hidden></p>
+          </div>
+
+          <!-- Indian Mobile Number -->
+          <div class="field-group">
+            <label for="phone" class="field-label">Indian Mobile Number <span class="req">*</span></label>
+            <div class="phone-input-wrap">
+              <span class="phone-prefix" aria-hidden="true">+91</span>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                class="field-input phone-input"
+                placeholder="10-digit mobile number"
+                inputmode="numeric"
+                autocomplete="tel-national"
+                maxlength="15"
+                required
+                aria-describedby="phone-help phone-error"
+              />
+            </div>
+            <p class="field-help" id="phone-help">Used for unique registration and WhatsApp verification.</p>
+            <p class="field-error" id="phone-error" role="alert" hidden></p>
+          </div>
+
+          <!-- Wing & Flat Number -->
+          <div class="field-row">
+            <div class="field-group">
+              <label for="wing" class="field-label">Wing <span class="req">*</span></label>
+              <select
+                id="wing"
+                name="wing"
+                class="field-input field-select"
+                required
+                aria-describedby="wing-error"
+              >
+                <option value="">Select wing</option>
+              </select>
+              <p class="field-error" id="wing-error" role="alert" hidden></p>
+            </div>
+
+            <div class="field-group">
+              <label for="flat" class="field-label">Flat Number <span class="req">*</span></label>
+              <input
+                type="text"
+                id="flat"
+                name="flat"
+                class="field-input"
+                placeholder="e.g., 402"
+                maxlength="15"
+                required
+                aria-describedby="flat-error"
+              />
+              <p class="field-error" id="flat-error" role="alert" hidden></p>
+            </div>
+          </div>
+
+          <!-- Participated in RCT Season 4? -->
+          <fieldset class="field-group radio-fieldset" aria-describedby="prevSeason-error">
+            <legend class="field-label">Participated in RCT Season 4? <span class="req">*</span></legend>
+            <div class="choice-grid">
+              <label class="choice-card" for="prevSeason-yes">
+                <input type="radio" id="prevSeason-yes" name="prevSeason" value="Yes" required />
+                <span class="choice-indicator" aria-hidden="true"></span>
+                <span class="choice-text">Yes</span>
+              </label>
+              <label class="choice-card" for="prevSeason-no">
+                <input type="radio" id="prevSeason-no" name="prevSeason" value="No" required />
+                <span class="choice-indicator" aria-hidden="true"></span>
+                <span class="choice-text">No</span>
+              </label>
+            </div>
+            <p class="field-error" id="prevSeason-error" role="alert" hidden></p>
+          </fieldset>
+
+          <!-- Previous Franchise Dropdown (shown only if Season 4 = Yes) -->
+          <div class="field-group conditional-field" id="franchise-group" hidden>
+            <label for="prevFranchise" class="field-label">Previous Season 4 Franchise <span class="req">*</span></label>
+            <select
+              id="prevFranchise"
+              name="prevFranchise"
+              class="field-input field-select"
+              aria-describedby="prevFranchise-error"
+            >
+              <option value="">Select your Season 4 team</option>
+            </select>
+            <p class="field-error" id="prevFranchise-error" role="alert" hidden></p>
+          </div>
+
+          <!-- Captaincy Interest -->
+          <fieldset class="field-group radio-fieldset" aria-describedby="captaincy-help captaincy-error">
+            <legend class="field-label">Interested in Captaincy? <span class="req">*</span></legend>
+            <p class="field-help" id="captaincy-help">Let the organisers know if you'd like to be considered to lead a team.</p>
+            <div class="choice-grid">
+              <label class="choice-card" for="captaincy-yes">
+                <input type="radio" id="captaincy-yes" name="captaincy" value="Yes" required />
+                <span class="choice-indicator" aria-hidden="true"></span>
+                <span class="choice-text">Yes</span>
+              </label>
+              <label class="choice-card" for="captaincy-no">
+                <input type="radio" id="captaincy-no" name="captaincy" value="No" required />
+                <span class="choice-indicator" aria-hidden="true"></span>
+                <span class="choice-text">No</span>
+              </label>
+            </div>
+            <p class="field-error" id="captaincy-error" role="alert" hidden></p>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" id="btn-back-welcome">
+              &larr; Back
+            </button>
+            <button type="submit" class="btn btn-primary btn-lg" id="btn-to-payment">
+              Continue to Payment (₹650)
+              <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: PAYMENT PAGE ==================== -->
+    <section id="view-payment" class="view" aria-labelledby="payment-heading" hidden>
+      <div class="card">
+        <div class="card-header">
+          <p class="eyebrow">Step 2 of 2</p>
+          <h1 id="payment-heading" class="card-title">Complete Payment</h1>
+          <p class="card-subtitle">Pay <strong>₹650</strong> using any UPI app, copy the UTR number, and take a screenshot for WhatsApp verification.</p>
+        </div>
+
+        <!-- Compact summary of player details -->
+        <div class="summary-strip" aria-label="Player summary">
+          <div>
+            <span class="summary-label">Player</span>
+            <strong class="summary-value" id="pay-summary-name">—</strong>
+          </div>
+          <div>
+            <span class="summary-label">Mobile</span>
+            <strong class="summary-value" id="pay-summary-phone">—</strong>
+          </div>
+          <div>
+            <span class="summary-label">Residence</span>
+            <strong class="summary-value" id="pay-summary-flat">—</strong>
+          </div>
+        </div>
+
+        <!-- Fee Callout -->
+        <div class="amount-box">
+          <span class="amount-label">Amount Payable</span>
+          <span class="amount-value">₹650</span>
+          <span class="amount-note">Payee: <strong>Sagar Rajesh Patankar</strong></span>
+        </div>
+
+        <!-- Mobile-first Quick Pay Option -->
+        <a
+          id="btn-upi-intent"
+          href="upi://pay?pa=sagar.patankar%40kotakbank&amp;pn=Sagar%20Rajesh%20Patankar&amp;am=650&amp;cu=INR&amp;tn=RCT%20Season%205%20Registration"
+          class="btn btn-upi btn-lg btn-block"
+        >
+          Pay ₹650 Using UPI App
+        </a>
+        <p class="mobile-upi-hint">Works on mobile with GPay, PhonePe, Paytm &amp; BHIM — or copy UPI ID / scan QR below.</p>
+
+        <!-- Copyable UPI ID Card -->
+        <div class="upi-id-card">
+          <div class="upi-id-info">
+            <span class="upi-id-label">Official UPI ID</span>
+            <strong class="upi-id-value" id="upi-id-text">sagar.patankar@kotakbank</strong>
+          </div>
+          <button type="button" class="btn btn-outline-sm" id="btn-copy-upi">
+            Copy UPI ID
+          </button>
+        </div>
+        <p class="copy-feedback copy-center" id="copy-upi-feedback" aria-live="polite"></p>
+
+        <!-- Official Payment QR — 100% unaltered original image -->
+        <div class="qr-section">
+          <div class="qr-frame">
+            <img
+              src="assets/payment-qr.jpg"
+              alt="Official Kotak811 UPI QR Code for Sagar Rajesh Patankar — pay 650 rupees for RCT Season 5"
+              class="qr-image"
+              id="payment-qr-img"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+          <p class="qr-caption">
+            Scan from another phone using <strong>GPay, PhonePe, Paytm, or any UPI app</strong>.
+          </p>
+        </div>
+
+        <form id="payment-form" novalidate>
+          <div class="field-group">
+            <label for="upiRef" class="field-label">UPI Transaction ID / UTR Number <span class="req">*</span></label>
+            <input
+              type="text"
+              id="upiRef"
+              name="upiRef"
+              class="field-input field-mono"
+              placeholder="e.g., 432156789012"
+              maxlength="35"
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              required
+              aria-describedby="upiRef-help upiRef-error"
+            />
+            <p class="field-help" id="upiRef-help">
+              Enter the 12-digit UTR / UPI Ref No. shown in your payment app after completing the ₹650 transfer.
+            </p>
+            <p class="field-error" id="upiRef-error" role="alert" hidden></p>
+          </div>
+
+          <div class="verification-notice">
+            <strong>Important:</strong> Keep a screenshot of your payment. On the next screen, please ping
+            <strong>+91 91524 11360</strong> on WhatsApp with the screenshot. Your status stays <em>Pending Verification</em> until manually confirmed.
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" id="btn-back-register">
+              &larr; Edit Details
+            </button>
+            <button type="submit" class="btn btn-primary btn-lg" id="btn-submit-registration">
+              <span class="btn-label">Submit Registration</span>
+              <span class="btn-spinner" aria-hidden="true" hidden></span>
+            </button>
+          </div>
+
+          <p class="retry-hint" id="submit-status-text" aria-live="polite" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: SUCCESS PAGE ==================== -->
+    <section id="view-success" class="view" aria-labelledby="success-heading" hidden>
+      <div class="card card-success">
+        <div class="success-icon" aria-hidden="true">&#10003;</div>
+        <p class="eyebrow">Registration Submitted</p>
+        <h1 id="success-heading" class="card-title">One Last Step!</h1>
+        <p class="card-subtitle">
+          Please ping the organiser on WhatsApp (<strong>+91 91524 11360</strong>) that your registration and payment are done, and <strong>attach your payment screenshot</strong>.
+        </p>
+
+        <div class="reg-id-box">
+          <span class="reg-id-label">Your Registration ID</span>
+          <div class="reg-id-row">
+            <strong class="reg-id-value" id="success-reg-id">RCT5-0000</strong>
+            <button type="button" class="btn btn-outline-sm" id="btn-copy-id">Copy ID</button>
+          </div>
+          <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
+        </div>
+
+        <a
+          id="btn-whatsapp"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-whatsapp btn-lg btn-block"
+        >
+          Send Payment Screenshot on WhatsApp
+        </a>
+
+        <p class="whatsapp-sub-note" id="whatsapp-note">
+          Opens WhatsApp chat with <strong>+91 91524 11360</strong> with your details pre-filled. Just attach your payment screenshot and hit Send!
+        </p>
+
+        <dl class="receipt-list">
+          <div class="receipt-row">
+            <dt>Player Name</dt>
+            <dd id="success-name">—</dd>
+          </div>
+          <div class="receipt-row">
+            <dt>Mobile Number</dt>
+            <dd id="success-phone">—</dd>
+          </div>
+          <div class="receipt-row">
+            <dt>Wing / Flat</dt>
+            <dd id="success-flat">—</dd>
+          </div>
+          <div class="receipt-row">
+            <dt>Paid To UPI</dt>
+            <dd class="field-mono">sagar.patankar@kotakbank</dd>
+          </div>
+          <div class="receipt-row">
+            <dt>UPI Ref / UTR</dt>
+            <dd id="success-utr" class="field-mono">—</dd>
+          </div>
+          <div class="receipt-row">
+            <dt>Entry Fee</dt>
+            <dd>₹650</dd>
+          </div>
+          <div class="receipt-row">
+            <dt>Payment Status</dt>
+            <dd><span class="status-badge status-pending" id="success-payment-status">Pending Verification</span></dd>
+          </div>
+        </dl>
+
+        <button type="button" class="btn btn-secondary btn-block" id="btn-new-registration">
+          Register Another Player
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <p>Royal Championship Trophy &bull; Season 5</p>
+    <p class="footer-sub">Need help? WhatsApp Organiser: <a class="inline-gold-link" href="https://wa.me/919152411360" target="_blank" rel="noopener noreferrer">+91 91524 11360</a></p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/validators.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
